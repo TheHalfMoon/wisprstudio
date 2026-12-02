@@ -1231,3 +1231,140 @@ def test_wav_16bit_24bit_32pcm_and_float32_export_provenance_roundtrip(tmp_path,
             assert verified_route["watermark"]["roundtrip_verified"] is True
     finally:
         set_default_ledger_dir(None)
+
+
+def test_piper_backend_voices_dir_switch_and_synthesize_wav_compat(tmp_path, monkeypatch):
+    """PiperBackend resolves Arabic/EN stock voices, switches safely, and supports piper-tts >=1.3 synthesize_wav."""
+    import types
+    import wave
+    from services.tts_backend import PiperBackend
+
+    voices_dir = tmp_path / "piper_voices"
+    voices_dir.mkdir(parents=True, exist_ok=True)
+    for vid in ("en_US-lessac-medium", "ar_JO-kareem-medium"):
+        (voices_dir / f"{vid}.onnx").write_bytes(b"ONNX_PLACEHOLDER")
+
+    monkeypatch.delenv("WISPRSTUDIO_PIPER_ONNX", raising=False)
+    monkeypatch.setenv("WISPRSTUDIO_PIPER_VOICES_DIR", str(voices_dir))
+
+    assert "ar_JO-kareem-medium" in PiperBackend.PRESET_VOICES
+    assert PiperBackend._resolve_cached_piper_onnx("ar_JO-kareem-medium") == str(
+        voices_dir / "ar_JO-kareem-medium.onnx"
+    )
+
+    loaded_paths: list[str] = []
+    calls: list[tuple[str, str, str]] = []
+
+    def _write_pcm(wf: wave.Wave_write, frames: int = 2205) -> None:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(22050)
+        wf.writeframes(b"\x00\x00" * frames)
+
+    class _ModernPiperVoice:
+        def __init__(self, path: str) -> None:
+            self.path = path
+            self.config = types.SimpleNamespace(sample_rate=22050)
+
+        @classmethod
+        def load(cls, path: str):
+            loaded_paths.append(path)
+            return cls(path)
+
+        def synthesize_wav(self, text: str, wf: wave.Wave_write) -> None:
+            calls.append(("synthesize_wav", Path(self.path).name, text))
+            _write_pcm(wf)
+
+    fake_piper_pkg = types.ModuleType("piper")
+    fake_piper_voice_mod = types.ModuleType("piper.voice")
+    fake_piper_voice_mod.PiperVoice = _ModernPiperVoice  # type: ignore[attr-defined]
+    fake_piper_pkg.voice = fake_piper_voice_mod  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "piper", fake_piper_pkg)
+    monkeypatch.setitem(sys.modules, "piper.voice", fake_piper_voice_mod)
+
+    backend = PiperBackend()
+    out_en = backend.generate("Hello WisprStudio", voice="en_US-lessac-medium")
+    assert out_en.shape == (1, 2205)
+    out_ar = backend.generate("مرحبا بكم", voice="ar_JO-kareem-medium")
+    assert out_ar.shape == (1, 2205)
+    # Switching back to default voice=None must reload default voice rather than reusing ar_JO
+    _ = backend.generate("Back to default")
+
+    assert [Path(p).name for p in loaded_paths] == [
+        "en_US-lessac-medium.onnx",
+        "ar_JO-kareem-medium.onnx",
+        "en_US-lessac-medium.onnx",
+    ]
+    assert calls == [
+        ("synthesize_wav", "en_US-lessac-medium.onnx", "Hello WisprStudio"),
+        ("synthesize_wav", "ar_JO-kareem-medium.onnx", "مرحبا بكم"),
+        ("synthesize_wav", "en_US-lessac-medium.onnx", "Back to default"),
+    ]
+
+    # Legacy piper-tts without synthesize_wav falls back cleanly to synthesize(text, wf)
+    class _LegacyPiperVoice:
+        def __init__(self, path: str) -> None:
+            self.path = path
+            self.config = types.SimpleNamespace(sample_rate=22050)
+
+        @classmethod
+        def load(cls, path: str):
+            return cls(path)
+
+        def synthesize(self, text: str, wf: wave.Wave_write) -> None:
+            calls.append(("synthesize", Path(self.path).name, text))
+            _write_pcm(wf, frames=1100)
+
+    fake_piper_voice_mod.PiperVoice = _LegacyPiperVoice  # type: ignore[attr-defined]
+    legacy_backend = PiperBackend()
+    out_legacy = legacy_backend.generate("Legacy API")
+    assert out_legacy.shape == (1, 1100)
+    assert calls[-1] == ("synthesize", "en_US-lessac-medium.onnx", "Legacy API")
+
+
+def test_consent_ledger_allows_arabic_piper_stock_and_gates_custom(tmp_path, monkeypatch):
+    """Arabic stock Piper catalog IDs pass without clone consent; custom voices stay fail-closed."""
+    from services.consent_ledger import (
+        ConsentRequiredError,
+        is_stock_catalog_voice,
+        set_default_ledger_dir,
+        verify_voice_consent_gate,
+    )
+
+    monkeypatch.setenv("WISPRSTUDIO_REQUIRE_VOICE_CONSENT", "1")
+    set_default_ledger_dir(tmp_path / "consent_state")
+    try:
+        assert is_stock_catalog_voice("catalog:piper:ar_JO-kareem-medium") is True
+        assert is_stock_catalog_voice("ar_JO-kareem-medium") is True
+        verdict = verify_voice_consent_gate(
+            voice_id="catalog:piper:ar_JO-kareem-medium",
+            checkpoint="export",
+            engine_id="piper",
+        )
+        assert verdict.allowed is True
+        assert verdict.voice_mode == "stock_catalog"
+
+        with pytest.raises(ConsentRequiredError):
+            verify_voice_consent_gate(
+                voice_id="custom-ar-voice-01",
+                checkpoint="enqueue",
+                has_ref_audio=True,
+            )
+    finally:
+        set_default_ledger_dir(None)
+
+
+def test_system_notifications_degrades_gracefully_without_torch(monkeypatch):
+    """GET /system/notifications must never raise 500 when get_best_device fails without torch."""
+    from api.routers import system as system_router
+
+    def _no_torch_device():
+        raise ModuleNotFoundError("No module named 'torch'")
+
+    monkeypatch.setattr(system_router, "get_best_device", _no_torch_device)
+    monkeypatch.setattr(system_router, "_gpu_arch_warning_cached", lambda: None)
+    monkeypatch.setattr(system_router, "_has_hf_token", lambda: True)
+    monkeypatch.setattr(system_router, "find_ffmpeg", lambda: "ffmpeg")
+    res = system_router.system_notifications()
+    assert res["count"] == len(res["notifications"])
+    assert any(n.get("id") == "gpu-unavailable" for n in res["notifications"])

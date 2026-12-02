@@ -1,0 +1,548 @@
+{
+  "schema_version": "wispral.wisprstudio_real_qualification.v1",
+  "generated_at_utc": "2026-12-02T02:48:43Z",
+  "pillar": "WisprStudio",
+  "license": "AGPL-3.0-only",
+  "environment": {
+    "os": "nt",
+    "tts_engine": "PiperBackend (services.tts_backend)",
+    "tts_voices": [
+      "en_US-lessac-medium",
+      "ar_JO-kareem-medium"
+    ],
+    "asr_roundtrip_engine": "faster-whisper-base (int8 CPU)",
+    "browsers": "chromium headless"
+  },
+  "neural_tts_and_intelligibility_qualification": {
+    "asr_load_ms": 1269.05,
+    "peak_rss_mb": 606.43,
+    "en_mean_wer": 0.1159,
+    "en_mean_cer": 0.033,
+    "ar_mean_wer": 0.1056,
+    "ar_mean_cer": 0.0262,
+    "clips": [
+      {
+        "id": "en-studio-01",
+        "language": "en",
+        "voice": "en_US-lessac-medium",
+        "reference_text": "Welcome to WisprStudio for offline speech generation and clean audio editing.",
+        "synth_text": "Welcome to WisprStudio for offline speech generation and clean audio editing.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 210476,
+        "synth_ms": 2348.09,
+        "rtf": 0.4921,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 4.772,
+          "peak_abs": 1.0,
+          "clipping_ratio": 1e-05,
+          "active_rms_dbfs": -20.93,
+          "crest_factor_db": 19.13,
+          "silence_ratio": 0.0,
+          "speech_to_floor_snr_db": 8.55
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "Welcome to Whisper Studio for Offline Speech Generation and Clean Audio Editing.",
+          "wer": 0.1818,
+          "cer": 0.0395,
+          "transcribe_ms": 1313.21
+        }
+      },
+      {
+        "id": "en-studio-02",
+        "language": "en",
+        "voice": "en_US-lessac-medium",
+        "reference_text": "Every exported audiobook chapter carries an offline watermark and signed provenance record.",
+        "synth_text": "Every exported audiobook chapter carries an offline watermark and signed provenance record.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 223276,
+        "synth_ms": 288.25,
+        "rtf": 0.0569,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 5.062,
+          "peak_abs": 1.0,
+          "clipping_ratio": 9e-06,
+          "active_rms_dbfs": -18.38,
+          "crest_factor_db": 16.4,
+          "silence_ratio": 0.02,
+          "speech_to_floor_snr_db": 10.44
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "Every exported audiobook chapter carries an offline watermark and signed provenance record.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "transcribe_ms": 948.93
+        }
+      },
+      {
+        "id": "en-studio-03",
+        "language": "en",
+        "voice": "en_US-lessac-medium",
+        "reference_text": "Speaker alignment keeps translated dubbing tracks synchronized across timeline segments.",
+        "synth_text": "Speaker alignment keeps translated dubbing tracks synchronized across timeline segments.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 200748,
+        "synth_ms": 220.37,
+        "rtf": 0.0484,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 4.551,
+          "peak_abs": 1.0,
+          "clipping_ratio": 1e-05,
+          "active_rms_dbfs": -19.35,
+          "crest_factor_db": 16.86,
+          "silence_ratio": 0.0,
+          "speech_to_floor_snr_db": 6.0
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "Vika alignment keeps translated dubbing tracks synchronized across timeline segments.",
+          "wer": 0.1,
+          "cer": 0.069,
+          "transcribe_ms": 1092.05
+        }
+      },
+      {
+        "id": "en-studio-04",
+        "language": "en",
+        "voice": "en_US-lessac-medium",
+        "reference_text": "Revoking voice consent immediately halts active renders and purges speaker embeddings.",
+        "synth_text": "Revoking voice consent immediately halts active renders and purges speaker embeddings.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 213548,
+        "synth_ms": 281.28,
+        "rtf": 0.0581,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 4.841,
+          "peak_abs": 1.0,
+          "clipping_ratio": 9e-06,
+          "active_rms_dbfs": -18.68,
+          "crest_factor_db": 16.9,
+          "silence_ratio": 0.021,
+          "speech_to_floor_snr_db": 9.38
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "revoking voice can sent immediately halts active renders and purges speaker embeddings.",
+          "wer": 0.1818,
+          "cer": 0.0235,
+          "transcribe_ms": 1154.7
+        }
+      },
+      {
+        "id": "ar-studio-01",
+        "language": "ar",
+        "voice": "ar_JO-kareem-medium",
+        "reference_text": "مرحبا بكم في استوديو الصوت الذكي لإنتاج الكتب الصوتية محليا.",
+        "synth_text": "مرحبا بكم في استوديو الصوت الذكي لإنتاج الكتب الصوتية محليا.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 296492,
+        "synth_ms": 2636.78,
+        "rtf": 0.3923,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 6.722,
+          "peak_abs": 1.0,
+          "clipping_ratio": 7e-06,
+          "active_rms_dbfs": -17.57,
+          "crest_factor_db": 16.24,
+          "silence_ratio": 0.0,
+          "speech_to_floor_snr_db": 10.46
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "مرحبا بكم فيستودي الصوت الذكي لانتاج الكتب الصوتية محلياً",
+          "wer": 0.2,
+          "cer": 0.0508,
+          "transcribe_ms": 1830.43
+        }
+      },
+      {
+        "id": "ar-studio-02",
+        "language": "ar",
+        "voice": "ar_JO-kareem-medium",
+        "reference_text": "نظام الموافقة الصوتية يوقف التصدير فورا عند سحب الإذن.",
+        "synth_text": "نظام الموافقة الصوتية يوقف التصدير فورا عند سحب الإذن.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 285228,
+        "synth_ms": 868.69,
+        "rtf": 0.1343,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 6.467,
+          "peak_abs": 1.0,
+          "clipping_ratio": 7e-06,
+          "active_rms_dbfs": -18.74,
+          "crest_factor_db": 17.45,
+          "silence_ratio": 0.0,
+          "speech_to_floor_snr_db": 12.96
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "نغام الموافقة الصوتية يوقف التصدير فورا عند سحب الإذن",
+          "wer": 0.1111,
+          "cer": 0.0189,
+          "transcribe_ms": 1163.39
+        }
+      },
+      {
+        "id": "ar-studio-03",
+        "language": "ar",
+        "voice": "ar_JO-kareem-medium",
+        "reference_text": "تدعم المنصة الدبلجة متعددة المتحدثين مع الحفاظ على جودة الصوت.",
+        "synth_text": "تدعم المنصة الدبلجة متعددة المتحدثين مع الحفاظ على جودة الصوت.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 345644,
+        "synth_ms": 980.73,
+        "rtf": 0.1251,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 7.837,
+          "peak_abs": 1.0,
+          "clipping_ratio": 6e-06,
+          "active_rms_dbfs": -17.25,
+          "crest_factor_db": 15.91,
+          "silence_ratio": 0.013,
+          "speech_to_floor_snr_db": 11.2
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "تدعم المنصة الدبلجة متعددة المتحدثين مع الحفاظ على جودة الصوت",
+          "wer": 0.0,
+          "cer": 0.0,
+          "transcribe_ms": 2024.61
+        }
+      },
+      {
+        "id": "ar-studio-04",
+        "language": "ar",
+        "voice": "ar_JO-kareem-medium",
+        "reference_text": "يتم حفظ جميع المشاريع محليا لضمان الخصوصية والأمان الكامل.",
+        "synth_text": "يتم حفظ جميع المشاريع محليا لضمان الخصوصية والأمان الكامل.",
+        "wav_path": "<REDACTED_PATH>",
+        "wav_bytes": 331308,
+        "synth_ms": 1000.75,
+        "rtf": 0.1332,
+        "acoustic": {
+          "sample_rate_hz": 22050,
+          "duration_s": 7.512,
+          "peak_abs": 1.0,
+          "clipping_ratio": 6e-06,
+          "active_rms_dbfs": -15.24,
+          "crest_factor_db": 15.13,
+          "silence_ratio": 0.04,
+          "speech_to_floor_snr_db": 11.68
+        },
+        "asr_roundtrip": {
+          "model": "faster-whisper-base (int8 CPU)",
+          "hypothesis_text": "يتم حفظ جميع المشاريع محليًا لضمان الخسوسية والأمان الكامل",
+          "wer": 0.1111,
+          "cer": 0.0351,
+          "transcribe_ms": 1395.88
+        }
+      }
+    ],
+    "evaluation_nature": "AUTOMATED_SUPPLEMENTARY_NOT_HUMAN_MOS"
+  },
+  "studio_production_pipeline_qualification": {
+    "watermark_qim_v1": {
+      "scheme": "wispral-qim-v1",
+      "clips_verified": 8,
+      "mean_watermark_snr_db": 56.09,
+      "watermark_snr_scope_note": "Measures QIM carrier residual vs unwatermarked speech only; NOT perceptual speech quality.",
+      "tamper_fail_closed_all": true,
+      "per_clip": [
+        {
+          "id": "en-studio-01",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 55.02,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "en-studio-02",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.24,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "en-studio-03",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.05,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "en-studio-04",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.06,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "ar-studio-01",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.33,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "ar-studio-02",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 55.83,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "ar-studio-03",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.44,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        },
+        {
+          "id": "ar-studio-04",
+          "sample_rate_hz": 22050,
+          "watermark_snr_db": 56.74,
+          "roundtrip_verified": true,
+          "tamper_rejected": true
+        }
+      ]
+    },
+    "consent_ledger_and_provenance": {
+      "ed25519_grant_epoch": 0,
+      "revoked_epoch": 1,
+      "mid_render_chunks_executed": 1,
+      "purged_embeddings": 1,
+      "ledger_integrity": [
+        {
+          "consent_epoch": 0,
+          "consent_id": "cns-2d4f8f2f51604914",
+          "event_hash": "sha256:73555bb6f2c39f9aa453836128addc2e480f2047da873fe3ffc0a347450ac453",
+          "event_type": "consent_granted",
+          "ledger_signature": {
+            "alg": "ed25519",
+            "key_id": "consent-svc:f977fb4e5546",
+            "value": "jnqZWrOR0QaWVwaZoqGoVEQlJMYuS3g_3rP-OodvUtcVy1cW19RwggrZrHQ49WrYXjw51ZW2NTiRNSi6Ua9oDA"
+          },
+          "occurred_at": "2026-12-02T02:44:06Z",
+          "prev_event_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "record": {
+            "attestation": {
+              "bound_fields_digest": "sha256:b3b3a8830b1624e70aa4467f5d098530799ec352fc5761f8761ef21ce06bd18f",
+              "identity_check": "in_person_id_check",
+              "issued_at": "2026-12-02T02:44:01Z",
+              "issuer": {
+                "key_id": "consent-svc:f977fb4e5546",
+                "kind": "consent_service"
+              },
+              "nonce": "iMgnUkHWiNISTSCVEwH1Q1sX",
+              "signature": {
+                "alg": "ed25519",
+                "key_id": "consent-svc:f977fb4e5546",
+                "value": "ApNAAktLJKTawVhJkEtY-0jJ2snr5pqF-iynI6T2plB4KW75PAtXLkepSLoQkTB_hI2OLA28qb1ujWdC7PXxCQ"
+              },
+              "statement": {
+                "challenge_digest": "sha256:5554463c7e894bc94c72811c7822369a6ff912bf7e90b62a5d5a129b4dfbd694",
+                "live_capture": true,
+                "operator_confirmed": true,
+                "script_id": "wispral-voice-consent@1",
+                "transcript_match": "match"
+              }
+            },
+            "consent_epoch": 0,
+            "consent_id": "cns-2d4f8f2f51604914",
+            "evidence_digest": "sha256:212d4a6b233a885df8fcae6e555744144e7dc6791b51caded28d54c585fe200c",
+            "principal_scope_ref": "studio:local-operator",
+            "products": [
+              "wisprstudio"
+            ],
+            "purposes": [
+              "personal",
+              "commercial",
+              "internal_evaluation"
+            ],
+            "reference_artifact_digest": "sha256:7e979fbc6d0a7c1987fe535ba7f04ede69c281ebf33d0239c01532fe9d5901a7",
+            "relationship": "licensed_voice_actor",
+            "speaker_match": {
+              "evidence_digest": "sha256:7e979fbc6d0a7c1987fe535ba7f04ede69c281ebf33d0239c01532fe9d5901a7",
+              "method": "speaker_verification_model",
+              "result": "match"
+            },
+            "status": "active",
+            "subject_ref": "subj-localop01",
+            "valid_from": "2026-12-02T02:44:01Z",
+            "valid_until": "2027-12-02T02:44:06Z",
+            "voice_id": "voice-actor-real-qual-01",
+            "watermark_required": true
+          },
+          "seq": 0,
+          "voice_id": "voice-actor-real-qual-01"
+        },
+        {
+          "consent_epoch": 1,
+          "consent_id": "cns-2d4f8f2f51604914",
+          "event_hash": "sha256:9d9e33c30a6925865c799c61a5bba79fcc2605970257da402c0d1b9d66af332a",
+          "event_type": "consent_revoked",
+          "ledger_signature": {
+            "alg": "ed25519",
+            "key_id": "consent-svc:f977fb4e5546",
+            "value": "-r4CVvH9_Oulb-9LQxgf3P-wRSGav9CZ9dYU1GmJmWo_JVyyQ7Jlny0bKwFcv_mdR1jw8_6HXjZiFCoo6LQnCQ"
+          },
+          "occurred_at": "2026-12-02T02:44:06Z",
+          "prev_event_hash": "sha256:73555bb6f2c39f9aa453836128addc2e480f2047da873fe3ffc0a347450ac453",
+          "record": {
+            "attestation": {
+              "bound_fields_digest": "sha256:6aa4cd2cf318b57aeb6cf0c7faff441590614cb0aede7ed19ae2f481cc52d82f",
+              "identity_check": "in_person_id_check",
+              "issued_at": "2026-12-02T02:44:06Z",
+              "issuer": {
+                "key_id": "consent-svc:f977fb4e5546",
+                "kind": "consent_service"
+              },
+              "nonce": "TglHtfvhYT4kXhGn5UgzTmLx",
+              "signature": {
+                "alg": "ed25519",
+                "key_id": "consent-svc:f977fb4e5546",
+                "value": "-gjXRGOBgAH-SPwaGj5ng2VLS1hjKh0O0mhzeHKUduwEW8O0TJpvB4qOf5UVlUiojr8912pXXr0SU5r3VBAwBQ"
+              },
+              "statement": {
+                "challenge_digest": "sha256:5554463c7e894bc94c72811c7822369a6ff912bf7e90b62a5d5a129b4dfbd694",
+                "live_capture": true,
+                "operator_confirmed": true,
+                "script_id": "wispral-voice-consent@1",
+                "transcript_match": "match"
+              }
+            },
+            "consent_epoch": 1,
+            "consent_id": "cns-2d4f8f2f51604914",
+            "evidence_digest": "sha256:212d4a6b233a885df8fcae6e555744144e7dc6791b51caded28d54c585fe200c",
+            "principal_scope_ref": "studio:local-operator",
+            "products": [
+              "wisprstudio"
+            ],
+            "purposes": [
+              "personal",
+              "commercial",
+              "internal_evaluation"
+            ],
+            "reference_artifact_digest": "sha256:7e979fbc6d0a7c1987fe535ba7f04ede69c281ebf33d0239c01532fe9d5901a7",
+            "relationship": "licensed_voice_actor",
+            "revoked_at": "2026-12-02T02:44:06Z",
+            "speaker_match": {
+              "evidence_digest": "sha256:7e979fbc6d0a7c1987fe535ba7f04ede69c281ebf33d0239c01532fe9d5901a7",
+              "method": "speaker_verification_model",
+              "result": "match"
+            },
+            "status": "revoked",
+            "subject_ref": "subj-localop01",
+            "valid_from": "2026-12-02T02:44:01Z",
+            "valid_until": "2027-12-02T02:44:06Z",
+            "voice_id": "voice-actor-real-qual-01",
+            "watermark_required": true
+          },
+          "seq": 1,
+          "voice_id": "voice-actor-real-qual-01"
+        }
+      ],
+      "export_provenance_verified": true
+    },
+    "arabic_proclitic_lexicon": {
+      "ok": true,
+      "input": "والاستوديو يعمل بالمنصة محلياً والكتاب لا يتغير",
+      "output": "والسْتوديو يعمل بالمِنَصَّة محلياً والكتاب لا يتغير"
+    },
+    "smart_fit_multispeaker": {
+      "overlapping_segments_allowed": true,
+      "planned_segments": 3,
+      "total_duration_s": 15.2866
+    },
+    "anonymous_diarization": {
+      "clusters": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ],
+      "identity_verified": false
+    },
+    "atomic_project_store": {
+      "crash_recovery_from_bak": true,
+      "undo_redo_verified": true
+    }
+  },
+  "ui_packaging_and_ci_qualification": {
+    "validate_store_foundation": {
+      "ok": true,
+      "duration_ms": 138.65
+    },
+    "locale_check": {
+      "ok": true,
+      "duration_ms": 4128.85,
+      "locales": 22,
+      "keys": 1923
+    },
+    "ci_store_packaging_node_tests": {
+      "ok": true,
+      "duration_ms": 1004.23,
+      "passed": 11,
+      "skipped_squashfs_tools": 2
+    },
+    "distribution_identity_and_installer_tests": {
+      "ok": true,
+      "duration_ms": 6245.31
+    },
+    "electron_build": {
+      "ok": true,
+      "duration_ms": 16310.31
+    },
+    "web_build": {
+      "ok": true,
+      "duration_ms": 14840.45
+    },
+    "playwright_chromium_ui": {
+      "ok": true,
+      "backend_mode": "live_fastapi_uvicorn_127_0_0_1",
+      "title": "WisprStudio",
+      "routes_verified": 11,
+      "viewports": [
+        "1440x900",
+        "640x720"
+      ],
+      "page_errors": 0,
+      "server_5xx": 0,
+      "console_errors": 0,
+      "duration_ms": 53004.02
+    },
+    "python_ci_cross_platform_suites": {
+      "ok": true,
+      "suites_run": 10,
+      "passed": 186,
+      "skipped": 0,
+      "duration_ms": 180264.01,
+      "test_electron_transition_ubuntu_bash": "VERIFIED_ON_UBUNTU_CI"
+    },
+    "known_local_windows_caveats": {
+      "electron_tsconfig_node_typecheck": {
+        "ok": false,
+        "preexisting_upstream_errors": 4,
+        "in_wisprstudio_ci": false
+      },
+      "mas_runtime_bundle_symlink_windows_eperm": "FAILS_WINDOWS_EPERM_SYMLINK_VERIFIED_ON_LINUX_CI",
+      "unpacked_electron_dist_dir": "NOT_RUN_LOCAL_DISK_HEADROOM"
+    }
+  },
+  "not_measured_or_release_gates": {
+    "human_mos_listening_evaluation": {
+      "status": "RELEASE_GATE_TARGET (NOT_MEASURED)",
+      "reason": "Perceptual speech naturalness requires blinded human MOS listeners; automated faster-whisper WER/CER and DSP metrics are supplementary only."
+    },
+    "native_live_electron_gpu_installer_smoke": {
+      "status": "RELEASE_GATE_TARGET (NOT_MEASURED)",
+      "reason": "Native signed MSI/Snap/MAS installer execution requires platform code-signing certs and native OS package runners; electron-vite build, build:web, store contracts, and Chromium UI passed locally."
+    }
+  }
+}
