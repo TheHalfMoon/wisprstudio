@@ -1082,7 +1082,10 @@ def system_notifications():
         pass
 
     # 4. GPU not available
-    device = get_best_device()
+    try:
+        device = get_best_device()
+    except Exception:
+        device = "cpu"
     if device == "cpu":
         notes.append({
             "id": "gpu-unavailable",

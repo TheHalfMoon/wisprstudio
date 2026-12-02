@@ -30,6 +30,7 @@ import time
 from abc import ABC, abstractmethod
 from collections import OrderedDict
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Literal, Optional
 
 try:
@@ -3937,11 +3938,12 @@ class PiperBackend(TTSBackend):
     gpu_compat = ("cpu", "cuda")
     supports_cloning = False
     supports_voice_design = False
-    PRESET_VOICES = ("en_US-lessac-medium", "en_GB-alba-medium")
+    PRESET_VOICES = ("en_US-lessac-medium", "en_GB-alba-medium", "ar_JO-kareem-medium")
     DEFAULT_VOICE = "en_US-lessac-medium"
 
     def __init__(self) -> None:
         self._voice = None
+        self._loaded_voice: Optional[str] = None
 
     @classmethod
     def configured_identity(cls) -> Optional[str]:
@@ -3977,9 +3979,15 @@ class PiperBackend(TTSBackend):
         if onnx_env:
             return onnx_env
         target_voice = (voice_name or cls.DEFAULT_VOICE).strip() or cls.DEFAULT_VOICE
+        voices_dir = os.environ.get("WISPRSTUDIO_PIPER_VOICES_DIR", "").strip()
+        if voices_dir:
+            flat_candidate = Path(voices_dir) / f"{target_voice}.onnx"
+            if flat_candidate.is_file():
+                return str(flat_candidate)
         rel_map = {
             "en_US-lessac-medium": "en/en_US/lessac/medium/en_US-lessac-medium.onnx",
             "en_GB-alba-medium": "en/en_GB/alba/medium/en_GB-alba-medium.onnx",
+            "ar_JO-kareem-medium": "ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx",
         }
         rel_onnx = rel_map.get(target_voice, f"{target_voice}.onnx")
         repo_id = cls.configured_identity() or cls.DEFAULT_REPO
@@ -4008,17 +4016,19 @@ class PiperBackend(TTSBackend):
         except Exception:
             pass
         raise RuntimeError(
-            f"Piper ONNX voice {target_voice!r} not found in local Hugging Face cache ({repo_id}) "
-            "and WISPRSTUDIO_PIPER_ONNX is unset."
+            f"Piper ONNX voice {target_voice!r} not found in local Hugging Face cache ({repo_id}), "
+            "WISPRSTUDIO_PIPER_VOICES_DIR, and WISPRSTUDIO_PIPER_ONNX is unset."
         )
 
     def _ensure_loaded(self, voice_name: str | None = None) -> None:
-        if self._voice is not None and voice_name is None:
+        target_voice = (voice_name or self.DEFAULT_VOICE).strip() or self.DEFAULT_VOICE
+        if self._voice is not None and self._loaded_voice == target_voice:
             return
         from piper.voice import PiperVoice
 
-        onnx_path = self._resolve_cached_piper_onnx(voice_name)
+        onnx_path = self._resolve_cached_piper_onnx(target_voice)
         self._voice = PiperVoice.load(onnx_path)
+        self._loaded_voice = target_voice
 
     def generate(self, text: str, **kw):
         import io
@@ -4033,7 +4043,10 @@ class PiperBackend(TTSBackend):
         self._ensure_loaded(voice_name=req_voice)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as wf:
-            self._voice.synthesize(text, wf)
+            if hasattr(self._voice, "synthesize_wav"):
+                self._voice.synthesize_wav(text, wf)
+            else:
+                self._voice.synthesize(text, wf)
         buf.seek(0)
         with wave.open(buf, "rb") as rf:
             pcm = np.frombuffer(rf.readframes(rf.getnframes()), dtype=np.int16)
